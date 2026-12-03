@@ -1,14 +1,29 @@
 import express from "express"
 import dotenv from "dotenv"
 
-dotenv.config()
+import { authorRouter } from "./routes/authorRouter.js"
+import { bookRouter } from "./routes/bookRouter.js"
 
+dotenv.config()
 const app = express()
 
+app.use("/author{s}", authorRouter)
+app.use("/book{s}", bookRouter)
+
 app.get("/", (req, res)=>{
-    res.send("Hello WOreld")
+    res.send(req.params.id)
 })
 
+
+app.get("/message{s}/:id",(req,res)=>{
+    console.log(req.params.id)
+    res.send("message")
+})
+
+app.get("/*splats",(request, response)=>{
+    response.send("404 not found")
+})
+ 
 const PORT = process.env.PORT || 3000
 
 app.listen(PORT, (error)=>{
